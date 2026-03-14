@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKD Skill System — User Guide</title>
+<style>
+  :root {
+    --bg: #faf8f0;
+    --text: #2a2a2a;
+    --accent: #b8860b;
+    --code-bg: #1a1a2e;
+    --code-text: #e0e0e0;
+    --border: #d4c9a8;
+    --card-bg: #fff;
+    --muted: #6b6b6b;
+    --highlight: #fffbe6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+  h1 {
+    font-size: 2.2rem;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  h1 small {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin-top: 1.8rem;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  p { margin-bottom: 0.9rem; }
+  ul, ol { margin-bottom: 1rem; padding-left: 1.8rem; }
+  li { margin-bottom: 0.4rem; }
+  code {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    background: #eee8d5;
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+    font-size: 0.88em;
+    color: #8b0000;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1.2rem 1.5rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin-bottom: 1.2rem;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border-left: 4px solid var(--accent);
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+  }
+  th {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) td { background: var(--highlight); }
+  tr:hover td { background: #f5ecd0; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .card h4 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .card ol { margin-bottom: 0; }
+  .top5 {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .top5 strong { color: #8b0000; }
+  .tip {
+    background: #f0f7f0;
+    border-left: 4px solid #4a8c4a;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .tip strong { color: #2d5a2d; }
+  nav {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  nav p { font-weight: bold; margin-bottom: 0.4rem; color: var(--accent); }
+  nav ul { list-style: none; padding-left: 0; columns: 2; }
+  nav li { margin-bottom: 0.25rem; }
+  nav a { color: var(--text); text-decoration: none; border-bottom: 1px dotted var(--border); }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  @media (max-width: 600px) {
+    body { padding: 1rem; }
+    h1 { font-size: 1.6rem; }
+    nav ul { columns: 1; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>PKD Skill System
+<small>A Philip K. Dick-Themed Planning Framework for Claude Code</small>
+</h1>
+
+<nav>
+<p>Contents</p>
+<ul>
+  <li><a href="#what">What This Is</a></li>
+  <li><a href="#quickstart">Quick Start</a></li>
+  <li><a href="#top5">The 5 Essential Skills</a></li>
+  <li><a href="#situations">Skills for Specific Situations</a></li>
+  <li><a href="#triggers">Building Better Habits</a></li>
+  <li><a href="#workflow">Optimal AI Engineering Workflow</a></li>
+  <li><a href="#systemprompt">System Prompt Integration</a></li>
+  <li><a href="#tips">Tips</a></li>
+</ul>
+</nav>
+
+<h2 id="what">What This Is</h2>
+<p>A system of <strong>33 Claude Code slash commands</strong> organized into two namespaces:</p>
+<ul>
+  <li><strong>PLAN</strong> (26 skills) &mdash; Planning, architecture, scope control, and project management</li>
+  <li><strong>WRITE</strong> (7 skills) &mdash; Writing evaluation, critique, and website UX/design auditing</li>
+</ul>
+<p>Each skill is named after a <strong>Philip K. Dick character</strong> whose situation in the novel mirrors the skill&rsquo;s function.</p>
+
+<h2 id="quickstart">Quick Start</h2>
+<p>Type <code>/plan-</code> or <code>/write-</code> in Claude Code and tab-complete to see all available skills.</p>
+
+<h2 id="top5">The 5 Skills You Should Use Every Time</h2>
+<p>These are the habits that will most improve your engineering workflow:</p>
+
+<div class="top5">
+  <strong>1. <code>/plan-joe-chip-scope</code></strong> &mdash; Run this FIRST on every new project or feature. It forces you to define what you're building and what you're NOT building. This single skill prevents your most common failure mode: scope explosion.
+</div>
+<div class="top5">
+  <strong>2. <code>/plan-runciter-slice</code></strong> &mdash; Run this SECOND. It forces a vertical slice architecture where Slice 1 proves the boring foundation works before you touch the exciting parts.
+</div>
+<div class="top5">
+  <strong>3. <code>/plan-deckard-boundary</code></strong> &mdash; Run this when designing any system that uses AI. It prevents you from using an LLM where a regex would do, and from hardcoding where judgment is needed.
+</div>
+<div class="top5">
+  <strong>4. <code>/plan-abendsen-parking</code></strong> &mdash; Run this DURING building, every time you think &ldquo;oh, I should also add&hellip;&rdquo; Park the idea. Keep building what you committed to.
+</div>
+<div class="top5">
+  <strong>5. <code>/plan-steiner-gate</code></strong> &mdash; Run this BETWEEN phases. It verifies the current slice passes before you start the next one.
+</div>
+
+<h2 id="situations">Skills for Specific Situations</h2>
+
+<div class="card">
+  <h4>&ldquo;I have a big idea but don&rsquo;t know where to start&rdquo;</h4>
+  <ol>
+    <li><code>/plan-joe-chip-scope</code> &mdash; freeze scope</li>
+    <li><code>/plan-bohlen-constraint</code> &mdash; articulate what&rsquo;s available and what isn&rsquo;t</li>
+    <li><code>/plan-runciter-slice</code> &mdash; design vertical slices</li>
+    <li><code>/plan-buckman-execute</code> &mdash; turn design into task list</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;My prompt is too long / not working&rdquo;</h4>
+  <ol>
+    <li><code>/plan-buckman-critic</code> &mdash; score the prompt on 8 dimensions</li>
+    <li><code>/plan-kevin-pipeline</code> &mdash; break it into stages</li>
+    <li><code>/plan-isidore-tokens</code> &mdash; optimize token economy</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;I have research material to process&rdquo;</h4>
+  <ol>
+    <li><code>/plan-lampton-corpus</code> &mdash; analyze the document collection</li>
+    <li><code>/plan-brady-graph</code> &mdash; structure into knowledge graph</li>
+    <li><code>/plan-fat-compress</code> &mdash; compress concepts into prompt components</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;I need to teach this to someone&rdquo;</h4>
+  <ol>
+    <li><code>/plan-taverner-curriculum</code> &mdash; generate learning modules</li>
+    <li><code>/plan-pris-pedagogy</code> &mdash; map to game-based teaching</li>
+    <li><code>/plan-freck-narrative</code> &mdash; write compelling explanation</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;My project feels too complex&rdquo;</h4>
+  <ol>
+    <li><code>/plan-bulero-refactor</code> &mdash; find over-engineering</li>
+    <li><code>/plan-regan-simplify</code> &mdash; review code for simplification</li>
+    <li><code>/plan-runciter-audit</code> &mdash; identify failure modes</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;I&rsquo;m building a website&rdquo;</h4>
+  <ol>
+    <li><code>/write-runciter-ux</code> &mdash; paired functionality + design audit</li>
+    <li><code>/write-chip-copy</code> &mdash; review all user-facing text</li>
+    <li><code>/write-rachael-aesthetic</code> &mdash; audit visual design logic</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;I need to write something&rdquo;</h4>
+  <ol>
+    <li><code>/write-dominic-template</code> &mdash; generate a template</li>
+    <li>Write the content</li>
+    <li><code>/write-archer-evaluate</code> &mdash; score the writing</li>
+    <li><code>/write-isidore-critique</code> &mdash; deep critique</li>
+    <li><code>/write-dekany-style</code> &mdash; check style consistency</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>&ldquo;The project is done (or stuck)&rdquo;</h4>
+  <ol>
+    <li><code>/plan-arctor-retro</code> &mdash; honest retrospective</li>
+    <li><code>/plan-fatmode-growth</code> &mdash; what did you learn?</li>
+    <li><code>/plan-tagomi-briefing</code> &mdash; generate briefing for future sessions</li>
+  </ol>
+</div>
+
+<h2 id="triggers">Building Better Habits: Trigger Phrases</h2>
+<p>Train yourself to recognize these moments:</p>
+<table>
+  <thead>
+    <tr><th>When you think&hellip;</th><th>Run this skill</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>&ldquo;Let me also add&hellip;&rdquo;</td><td><code>/plan-abendsen-parking</code></td></tr>
+    <tr><td>&ldquo;This prompt should handle everything&rdquo;</td><td><code>/plan-kevin-pipeline</code></td></tr>
+    <tr><td>&ldquo;I&rsquo;ll just start coding&rdquo;</td><td><code>/plan-joe-chip-scope</code> first</td></tr>
+    <tr><td>&ldquo;I&rsquo;ll clean this up later&rdquo;</td><td><code>/plan-runciter-slice</code> &mdash; build clean from Slice 1</td></tr>
+    <tr><td>&ldquo;The AI should be able to figure this out&rdquo;</td><td><code>/plan-deckard-boundary</code></td></tr>
+    <tr><td>&ldquo;I&rsquo;ll skip to the fun part&rdquo;</td><td><code>/plan-steiner-gate</code></td></tr>
+    <tr><td>&ldquo;This is getting complicated&rdquo;</td><td><code>/plan-bulero-refactor</code></td></tr>
+    <tr><td>&ldquo;Why isn&rsquo;t this working?&rdquo;</td><td><code>/plan-runciter-audit</code></td></tr>
+    <tr><td>&ldquo;I need to explain this to someone&rdquo;</td><td><code>/plan-freck-narrative</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="workflow">The Optimal AI Engineering Workflow</h2>
+
+<pre><code>PHASE 1: INTAKE (5 min)
+  /plan-tagomi-briefing     &rarr; generate project context
+  /plan-mercer-reframe      &rarr; verify mental model
+  /plan-bohlen-constraint   &rarr; articulate constraints
+
+PHASE 2: SCOPE (10 min)
+  /plan-joe-chip-scope      &rarr; FREEZE scope &larr; MOST IMPORTANT
+  /plan-abendsen-parking    &rarr; park non-v1 ideas
+  /plan-fatmode-growth      &rarr; check learning alignment
+
+PHASE 3: ARCHITECTURE (15 min)
+  /plan-deckard-boundary    &rarr; map deterministic vs LLM
+  /plan-runciter-slice      &rarr; design vertical slices
+  /plan-runciter-audit      &rarr; failure mode analysis
+
+PHASE 4: PROMPT DESIGN (if applicable)
+  /plan-fat-compress        &rarr; compress concepts
+  /plan-kevin-pipeline      &rarr; stage the pipeline
+  /plan-isidore-tokens      &rarr; optimize tokens
+  /plan-buckman-critic      &rarr; critique prompts
+
+PHASE 5: EXECUTION
+  /plan-buckman-execute     &rarr; generate task list
+  /plan-mayerson-prereq     &rarr; check environment
+  Build Slice 1...
+  /plan-steiner-gate        &rarr; verify before Slice 2
+  Build Slice 2...
+
+PHASE 6: QUALITY
+  /plan-regan-simplify      &rarr; review code
+  /write-runciter-ux        &rarr; audit UX (web projects)
+  /write-chip-copy          &rarr; audit microcopy
+
+PHASE 7: RETROSPECTIVE
+  /plan-arctor-retro        &rarr; what worked, what didn't
+  /plan-freck-narrative     &rarr; explain what you built</code></pre>
+
+<h2 id="systemprompt">How to Build This Into Your System Prompt</h2>
+<p>Add the following to your project&rsquo;s <code>CLAUDE.md</code> file (or create one). This makes Claude aware of the workflow at the start of every session:</p>
+
+<pre><code>## Planning Discipline
+
+Before building anything, follow the PKD Planning Protocol:
+
+1. SCOPE FIRST: Run /plan-joe-chip-scope before writing code. Do not skip this.
+2. SLICE SECOND: Run /plan-runciter-slice to define vertical slices.
+3. BOUNDARIES: Run /plan-deckard-boundary for any system using AI.
+4. PARK IDEAS: When new ideas emerge during building, run /plan-abendsen-parking.
+5. GATE CHECK: Run /plan-steiner-gate before starting each new phase.
+
+If the user starts building without scoping, remind them:
+"SCOPE WARNING: No scope has been frozen. Run /plan-joe-chip-scope first?"
+
+If the user tries to skip to an exciting later slice, remind them:
+"GATE WARNING: Current slice acceptance test hasn't passed yet."</code></pre>
+
+<h2 id="tips">Tips for Getting the Most From the System</h2>
+
+<div class="tip">
+  <strong>1. Joe Chip is your most important skill.</strong> If you only use one, use this one. Scope freezing prevents the majority of project failures.
+</div>
+<div class="tip">
+  <strong>2. Abendsen is your safety valve.</strong> Ideas aren&rsquo;t rejected &mdash; they&rsquo;re parked. This lets you be creative without derailing the current build.
+</div>
+<div class="tip">
+  <strong>3. Runciter (slice) prevents horizontal building.</strong> Your projects fail when you build all of layer 1 before any of layer 2. Vertical slices force end-to-end proof at every step.
+</div>
+<div class="tip">
+  <strong>4. Steiner is your conscience.</strong> He asks: &ldquo;Did the current thing actually work before you moved on?&rdquo; Most of the time, the answer is &ldquo;I didn&rsquo;t check.&rdquo;
+</div>
+<div class="tip">
+  <strong>5. Deckard saves you from LLM misuse.</strong> Not everything needs AI. Deckard tells you what should be a regex and what should be a prompt.
+</div>
+<div class="tip">
+  <strong>6. The WRITE skills work best in pairs.</strong> Run <code>/write-runciter-ux</code> for the big picture, then <code>/write-chip-copy</code> for the details.
+</div>
+<div class="tip">
+  <strong>7. Arctor retrospectives are most valuable when you&rsquo;re frustrated.</strong> That&rsquo;s when the real patterns emerge.
+</div>
+
+<footer style="margin-top:3rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; text-align:center;">
+  PKD Skill System &mdash; Built from <em>GlobalPlanningPKDnameskills.txt</em><br>
+  33 skills. 29 Philip K. Dick characters. 0 scope explosions.
+</footer>
+
+</body>
+</html>
